@@ -164,17 +164,28 @@ def main():
     if not repo_info.get("private"):
         sys.exit("目标仓库是公开的，已中止。请先改为 Private。")
 
-    # 2. 远端已有历史？
+    # 2. 远端状态（空仓库需先初始化 Git 数据库，否则 blobs 会 409）
     parent_sha = None
     ref = try_get(f"/repos/{OWNER}/{REPO}/git/ref/heads/{args.branch}", token)
+    if ref is None:
+        print("仓库为空（Git 数据库未初始化），先建一个初始化提交…")
+        api("PUT", f"/repos/{OWNER}/{REPO}/contents/.gitinit", token, {
+            "message": "init empty repository",
+            "content": base64.b64encode(b"init\n").decode("ascii"),
+            "branch": args.branch,
+        })
+        ref = try_get(f"/repos/{OWNER}/{REPO}/git/ref/heads/{args.branch}", token)
+        if ref is None:
+            sys.exit("初始化后仍拿不到分支引用，已中止")
+        print("  已初始化分支：", args.branch)
+    elif not args.force:
+        sys.exit(
+            f"远端分支 {args.branch} 已存在（{ref['object']['sha'][:8]}）。\n"
+            f"本次推送会用本地全量 tree 替换远端内容。确认无误请加 --force。"
+        )
     if ref:
-        if not args.force:
-            sys.exit(
-                f"远端分支 {args.branch} 已存在（{ref['object']['sha'][:8]}）。\n"
-                f"本次推送会用本地全量 tree 替换远端内容。确认无误请加 --force。"
-            )
         parent_sha = ref["object"]["sha"]
-        print(f"远端已有分支，将作为父提交：{parent_sha[:8]}")
+        print(f"父提交：{parent_sha[:8]}")
 
     # 3. blob
     print(f"上传 blob（并发 {args.workers}）…")
