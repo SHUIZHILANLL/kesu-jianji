@@ -22,3 +22,5 @@
 - 自本日起，每个阶段的改动以独立提交记录，并在对应报告中填写真实 commit hash。
 - 仓库为私有；提交身份使用匿名代号与匿名邮箱，未记录真实姓名与学校信息。
 - 推送前自检：`powershell -NoProfile -ExecutionPolicy Bypass -File scripts/check_repo_anon.ps1`（检查禁止入库路径、大文件、提交作者、敏感词、本机绝对路径、local 身份），退出码 0 才推送。
+- 远端：私有仓库 `kesu-jianji`。`main` 与本机同步；标签 `p9-ok` 指向归档快照 `5d2ffe4`。
+- 推送通道：初期 `git push` 的 443 出现间歇性 reset，曾用 `scripts/push_via_api.py`（Git Data API）导入过一次；通道恢复后已用真实历史强制覆盖，远端 6 个提交的作者全部为匿名代号，无真实姓名与邮箱。
