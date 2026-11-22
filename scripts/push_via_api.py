@@ -29,6 +29,11 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 
 API = "https://api.github.com"
 UA = "kesu-jianji-push/1.0"
+# 匿名提交身份：必须显式写入 commit，否则 GitHub 会用 token 所属账号（真实姓名/邮箱）
+AUTHOR = {
+    "name": "TeamA-Dev",
+    "email": "teama-dev@users.noreply.github.com",
+}
 
 
 # ---------- 令牌 ----------
@@ -122,6 +127,7 @@ def main():
     ap.add_argument("--message", default=None)
     ap.add_argument("--tag", default="p9-ok")
     ap.add_argument("--force", action="store_true", help="允许覆盖远端已有历史")
+    ap.add_argument("--orphan", action="store_true", help="新提交不带父提交：历史只保留一个匿名 commit")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--workers", type=int, default=8)
     args = ap.parse_args()
@@ -220,9 +226,10 @@ def main():
         "pushed via Git Data API (git push blocked by network), single squashed commit"
     )
     print("创建 commit…")
+    parents = [] if args.orphan else ([parent_sha] if parent_sha else [])
     commit = api("POST", f"/repos/{OWNER}/{REPO}/git/commits", token, {
-        "message": msg, "tree": tree_sha,
-        "parents": [parent_sha] if parent_sha else [],
+        "message": msg, "tree": tree_sha, "parents": parents,
+        "author": AUTHOR, "committer": AUTHOR,
     })
     commit_sha = commit["sha"]
     print("  commit:", commit_sha[:8])
@@ -255,7 +262,15 @@ def main():
             })
             print("  标签已推送")
         except RuntimeError as e:
-            print("  标签可能已存在：", str(e).splitlines()[0])
+            print("  标签已存在，删除后重建…")
+            api("DELETE", f"/repos/{OWNER}/{REPO}/git/refs/tags/{args.tag}", token)
+            tag_obj = api("POST", f"/repos/{OWNER}/{REPO}/git/tags", token, {
+                "tag": args.tag, "message": args.tag, "object": commit_sha, "type": "commit",
+            })
+            api("POST", f"/repos/{OWNER}/{REPO}/git/refs", token, {
+                "ref": f"refs/tags/{args.tag}", "sha": tag_obj["sha"],
+            })
+            print("  标签已重建")
 
     print("\n完成。")
     print(f"  https://github.com/{OWNER}/{REPO}")
