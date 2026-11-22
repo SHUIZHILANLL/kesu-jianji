@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "project_id": "p_fixture_001",
+  "ops": [
+    {
+      "op": "trim_clip",
+      "target_id": "c1",
+      "target_kind": "clip",
+      "in": 0.0,
+      "out": 3.0,
+      "reason": "把第一段剪到 3 秒"
+    }
+  ]
+}

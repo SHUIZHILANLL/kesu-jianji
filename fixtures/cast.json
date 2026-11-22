@@ -1,0 +1,37 @@
+{
+  "project_id": "p_fixture_001",
+  "scene": "graduation",
+  "mode": "collaborative",
+  "cast": [
+    {
+      "person_id": "PersonA",
+      "display": "PersonA",
+      "role": "contributor"
+    },
+    {
+      "person_id": "PersonB",
+      "display": "PersonB",
+      "role": "contributor"
+    },
+    {
+      "person_id": "PersonC",
+      "display": "PersonC",
+      "role": "contributor"
+    },
+    {
+      "person_id": "PersonD",
+      "display": "PersonD",
+      "role": "contributor"
+    },
+    {
+      "person_id": "PersonE",
+      "display": "PersonE",
+      "role": "contributor"
+    },
+    {
+      "person_id": "PersonF",
+      "display": "PersonF",
+      "role": "contributor"
+    }
+  ]
+}

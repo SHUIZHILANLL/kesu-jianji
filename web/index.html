@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>可溯剪辑</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">可溯剪辑</div>
+    <p class="tagline">可溯 · 可预告 · 可回退</p>
+  </header>
+
+  <main class="wrap">
+    <section class="panel" id="sec-create">
+      <h2>1. 创建项目</h2>
+      <label>项目 ID <input id="project_id" value="p_web_demo_001" /></label>
+      <label>场景
+        <select id="scene">
+          <option value="graduation">毕业纪念</option>
+          <option value="club_recruit">招新回顾</option>
+        </select>
+      </label>
+      <label>模式
+        <select id="mode">
+          <option value="collaborative">协作（多人贡献）</option>
+          <option value="personal">个人（入口）</option>
+        </select>
+      </label>
+      <p class="hint">个人模式与协作共用同一套界面，仅项目属性不同。</p>
+      <button type="button" id="btn-create">创建</button>
+    </section>
+
+    <section class="panel" id="sec-media">
+      <h2>2. 导入素材</h2>
+      <label>使用夹具清单
+        <input id="from_manifest" value="fixtures/sources.json" />
+      </label>
+      <button type="button" id="btn-media">从清单 ingest</button>
+      <label>或选择本地视频（手机端 WebView 文件选择）
+        <input id="media_files" type="file" accept="video/*" multiple />
+      </label>
+      <button type="button" id="btn-media-files">上传所选文件</button>
+      <p class="hint">演示默认仅本地处理，见 PRIVACY。大文件失败请改用电脑上传。</p>
+    </section>
+
+    <section class="panel" id="sec-analyze">
+      <h2>3. 体检分析</h2>
+      <button type="button" id="btn-analyze">开始分析（stub）</button>
+      <div id="job-analyze" class="job"></div>
+      <div id="report-box" class="box"></div>
+    </section>
+
+    <section class="panel" id="sec-board">
+      <h2>4. 粗剪时间线</h2>
+      <label>引擎
+        <select id="engine">
+          <option value="rules">rules</option>
+          <option value="agent">agent</option>
+        </select>
+      </label>
+      <button type="button" id="btn-storyboard">生成粗剪</button>
+      <div id="coverage-box" class="box"></div>
+      <div id="timeline-box" class="box"></div>
+    </section>
+
+    <section class="panel" id="sec-edit">
+      <h2>5. 改一处 · 先预告</h2>
+      <textarea id="patch-json" rows="8" spellcheck="false"></textarea>
+      <div class="row">
+        <button type="button" id="btn-preview">预告</button>
+        <button type="button" id="btn-apply">确认应用</button>
+      </div>
+      <label>或自然语言
+        <input id="nlp-text" placeholder="把第一段剪短到三秒" style="width:100%" />
+      </label>
+      <div class="row">
+        <button type="button" id="btn-nlp-preview">NLP 预告</button>
+        <button type="button" id="btn-nlp-apply">NLP 应用</button>
+      </div>
+      <div id="preview-box" class="box"></div>
+    </section>
+
+    <section class="panel" id="sec-render">
+      <h2>6. 出片 / 回滚 / 导出</h2>
+      <div class="row">
+        <button type="button" id="btn-render-partial">局部出片</button>
+        <button type="button" id="btn-render-full">全量出片</button>
+        <button type="button" id="btn-rollback">回滚到 rev1</button>
+        <a id="btn-export" href="#" class="btn-link">下载导出 zip</a>
+      </div>
+      <div id="job-render" class="job"></div>
+      <video id="player" controls playsinline></video>
+      <pre id="rights-box" class="box"></pre>
+    </section>
+
+    <section class="panel" id="sec-log">
+      <h2>状态</h2>
+      <pre id="log" class="log"></pre>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>贡献者覆盖由系统计算；出镜者由人工标注（演示为代号）。</span>
+  </footer>
+  <script src="/app.js"></script>
+</body>
+</html>

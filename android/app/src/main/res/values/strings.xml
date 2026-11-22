@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">可溯剪辑</string>
+    <string name="server_hint">服务地址（模拟器默认 10.0.2.2）</string>
+    <string name="btn_go">打开</string>
+    <string name="btn_reload">刷新</string>
+    <string name="upload_fail_title">上传未成功</string>
+    <string name="upload_fail_body">文件可能过大或网络不稳定。请改用电脑端上传，或减小文件后重试。应用不会因此崩溃。</string>
+    <string name="load_fail">无法打开页面。请确认电脑已启动：python -m src.api --host 0.0.0.0 --port 8000</string>
+    <string name="pick_file">选择要上传的视频</string>
+</resources>

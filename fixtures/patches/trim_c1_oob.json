@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "ops": [
+    {
+      "op": "trim_clip",
+      "target_id": "c1",
+      "target_kind": "clip",
+      "in": 5.0,
+      "out": 5.0,
+      "reason": "out<=in 非法"
+    }
+  ]
+}

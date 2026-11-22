@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kesu-jianji.local/schema/report.schema.json",
+  "title": "report",
+  "description": "可溯剪辑 · 体检报告 v2。贡献者覆盖必给；出镜覆盖仅在已标注时附加，不得写成系统识别。",
+  "type": "object",
+  "required": [
+    "version",
+    "project_id",
+    "shot_count",
+    "usable_ratio",
+    "low_usable_count",
+    "per_person",
+    "missing_people",
+    "underrepresented",
+    "advice"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "version": { "type": "integer", "const": 2 },
+    "project_id": { "type": "string", "minLength": 1 },
+    "shot_count": { "type": "integer", "minimum": 0 },
+    "usable_ratio": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+    "low_usable_count": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "usable < 0.4 的镜头数"
+    },
+    "per_person": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["person_id", "usable_shot_count", "usable_seconds"],
+        "additionalProperties": true,
+        "properties": {
+          "person_id": { "type": "string", "minLength": 1 },
+          "usable_shot_count": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "作为贡献者的可用镜头数"
+          },
+          "usable_seconds": {
+            "type": "number",
+            "minimum": 0,
+            "description": "作为贡献者的可用总时长"
+          },
+          "appeared_shot_count": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "已标注出镜时可选"
+          },
+          "appeared_seconds": {
+            "type": ["number", "null"],
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "missing_people": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "一个可用贡献镜头都没有的人"
+    },
+    "underrepresented": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "有贡献镜头但可用总时长过低"
+    },
+    "missing_scenes": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "advice": {
+      "type": "string",
+      "minLength": 1,
+      "description": "一句中文补拍/补选建议"
+    }
+  }
+}

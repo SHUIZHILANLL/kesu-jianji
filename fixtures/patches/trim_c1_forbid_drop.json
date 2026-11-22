@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "ops": [
+    {
+      "op": "delete_clip",
+      "target_id": "c3",
+      "target_kind": "clip",
+      "constraints": {
+        "forbid_drop": ["PersonC"]
+      },
+      "reason": "forbid_drop PersonC，应拒绝"
+    }
+  ]
+}

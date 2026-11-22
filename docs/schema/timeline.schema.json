@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kesu-jianji.local/schema/timeline.schema.json",
+  "title": "timeline",
+  "description": "可溯剪辑 · 时间线 v2。in/out 为源视频秒数。旁白用 narration_id。coverage / screen_time 不得作为手写权威字段；若缓存须 derived=true。",
+  "type": "object",
+  "required": ["version", "rev", "project_id", "target", "timeline", "rights"],
+  "additionalProperties": true,
+  "properties": {
+    "version": { "type": "integer", "const": 2 },
+    "rev": { "type": "integer", "minimum": 1 },
+    "project_id": { "type": "string", "minLength": 1 },
+    "target": {
+      "type": "object",
+      "required": ["w", "h", "fps", "sar", "audio"],
+      "additionalProperties": true,
+      "properties": {
+        "w": { "type": "integer", "minimum": 1 },
+        "h": { "type": "integer", "minimum": 1 },
+        "fps": { "type": "number", "exclusiveMinimum": 0 },
+        "sar": { "type": "string" },
+        "audio": {
+          "type": "object",
+          "required": ["codec", "rate", "ch"],
+          "properties": {
+            "codec": { "type": "string" },
+            "rate": { "type": "integer", "minimum": 1 },
+            "ch": { "type": "integer", "minimum": 1 }
+          }
+        }
+      }
+    },
+    "timeline": {
+      "type": "object",
+      "required": ["video"],
+      "additionalProperties": true,
+      "properties": {
+        "video": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/video_clip" }
+        },
+        "narration": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/narration_clip" }
+        }
+      }
+    },
+    "coverage": {
+      "description": "派生缓存；加载时须重算。手写权威字段禁止。",
+      "type": "object",
+      "required": ["derived", "coverage"],
+      "additionalProperties": true,
+      "properties": {
+        "derived": { "type": "boolean", "const": true },
+        "coverage": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/coverage_row" }
+        }
+      }
+    },
+    "rights": {
+      "type": "object",
+      "required": ["sources", "faces", "ai_assist"],
+      "additionalProperties": true,
+      "properties": {
+        "sources": {
+          "oneOf": [
+            { "type": "string" },
+            { "type": "array", "items": { "type": "string" } }
+          ]
+        },
+        "faces": { "type": "string" },
+        "ai_assist": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "$defs": {
+    "why": {
+      "type": "object",
+      "required": ["role", "based_on", "confidence"],
+      "additionalProperties": false,
+      "properties": {
+        "role": { "type": "string", "minLength": 1 },
+        "based_on": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "confidence": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+      }
+    },
+    "transition": {
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": true,
+      "properties": {
+        "type": { "type": "string", "enum": ["none", "cut"] }
+      }
+    },
+    "video_clip": {
+      "type": "object",
+      "required": ["clip_id", "shot_id", "in", "out", "why"],
+      "additionalProperties": true,
+      "properties": {
+        "clip_id": { "type": "string", "minLength": 1 },
+        "shot_id": { "type": "string", "minLength": 1 },
+        "in": { "type": "number", "minimum": 0 },
+        "out": { "type": "number", "minimum": 0 },
+        "transition": { "$ref": "#/$defs/transition" },
+        "why": { "$ref": "#/$defs/why" }
+      }
+    },
+    "narration_clip": {
+      "type": "object",
+      "required": ["narration_id", "at", "text"],
+      "additionalProperties": true,
+      "properties": {
+        "narration_id": { "type": "string", "minLength": 1 },
+        "at": { "type": "string", "minLength": 1, "description": "所属 video clip_id" },
+        "text": { "type": "string" },
+        "tts": { "type": ["string", "null"] },
+        "duck_db": { "type": ["number", "null"] }
+      }
+    },
+    "coverage_row": {
+      "type": "object",
+      "required": ["person_id", "contributed_seconds", "contributed_clip_ids"],
+      "additionalProperties": true,
+      "properties": {
+        "person_id": { "type": "string", "minLength": 1 },
+        "contributed_seconds": { "type": "number", "minimum": 0 },
+        "contributed_clip_ids": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "appeared_seconds": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "description": "无人标注时可为 null，勿用 0 假装都没出镜"
+        },
+        "appeared_clip_ids": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  }
+}

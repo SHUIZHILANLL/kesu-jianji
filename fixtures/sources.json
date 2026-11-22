@@ -1,0 +1,87 @@
+{
+  "project_id": "p_fixture_001",
+  "scene": "graduation",
+  "mode": "collaborative",
+  "sources": [
+    {
+      "sid": "S1a",
+      "path": "fixtures/S1a.mp4",
+      "contributed_by": "PersonA",
+      "design_duration": 8.0,
+      "design_fps": 30,
+      "design_size": "1280x720",
+      "audio": "speech",
+      "notes": "中文语音 1.0–≈4.0"
+    },
+    {
+      "sid": "S1b",
+      "path": "fixtures/S1b.mp4",
+      "contributed_by": "PersonA",
+      "design_duration": 6.0,
+      "design_fps": 30,
+      "design_size": "1280x720",
+      "audio": "speech",
+      "notes": "中文语音 1.0–≈3.0"
+    },
+    {
+      "sid": "S2a",
+      "path": "fixtures/S2a.mp4",
+      "contributed_by": "PersonB",
+      "design_duration": 8.0,
+      "design_fps": 30,
+      "design_size": "1280x720",
+      "audio": "speech",
+      "notes": "中文语音且含 ≥2s 静音"
+    },
+    {
+      "sid": "S2b",
+      "path": "fixtures/S2b.mp4",
+      "contributed_by": "PersonB",
+      "design_duration": 6.0,
+      "design_fps": 30,
+      "design_size": "1280x720",
+      "audio": "silent",
+      "notes": "无语音，测 asr 为空"
+    },
+    {
+      "sid": "S3",
+      "path": "fixtures/S3.mp4",
+      "contributed_by": "PersonC",
+      "design_duration": 6.0,
+      "design_fps": 30,
+      "design_size": "1280x720",
+      "audio": "speech",
+      "notes": "中文语音"
+    },
+    {
+      "sid": "S4",
+      "path": "fixtures/S4.mp4",
+      "contributed_by": "PersonD",
+      "design_duration": 6.0,
+      "design_fps": 24,
+      "design_size": "1280x720",
+      "audio": "speech",
+      "notes": "24fps，验归一化"
+    },
+    {
+      "sid": "S5",
+      "path": "fixtures/S5.mp4",
+      "contributed_by": "PersonE",
+      "design_duration": 8.0,
+      "design_fps": 30,
+      "design_size": "1080x1920",
+      "audio": "speech",
+      "notes": "竖版，验 scale+pad"
+    },
+    {
+      "sid": "S6",
+      "path": "fixtures/S6.mp4",
+      "contributed_by": "PersonF",
+      "design_duration": 8.0,
+      "design_fps": 30,
+      "design_size": "1280x720",
+      "audio": "silent",
+      "notes": "静音全程，可用性偏低"
+    }
+  ]
+}

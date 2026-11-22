@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "project_id": "p_fixture_001",
+  "ops": [
+    {
+      "op": "delete_clip",
+      "target_id": "c3",
+      "target_kind": "clip",
+      "reason": "删除 PersonC 仅有的一段（预告须列出 dropped_contributors）"
+    }
+  ]
+}

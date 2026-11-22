@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kesu-jianji.local/schema/shots.schema.json",
+  "title": "shots",
+  "description": "可溯剪辑 · 镜头清单 v2。时间基为源视频秒数。who 必须落在项目 cast 内或为空；contributed_by 只在 sources[]，shot 不重复存。",
+  "type": "object",
+  "required": ["version", "project_id", "sources", "shots"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "type": "integer", "const": 2 },
+    "project_id": { "type": "string", "minLength": 1 },
+    "sources": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/source" }
+    },
+    "shots": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/shot" }
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "required": ["sid", "path", "duration", "fps", "width", "height", "contributed_by"],
+      "additionalProperties": true,
+      "properties": {
+        "sid": { "type": "string", "minLength": 1 },
+        "path": { "type": "string", "minLength": 1 },
+        "proxy": { "type": ["string", "null"] },
+        "audio": { "type": ["string", "null"] },
+        "duration": { "type": "number", "exclusiveMinimum": 0 },
+        "fps": { "type": "number", "exclusiveMinimum": 0 },
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 },
+        "contributed_by": { "type": "string", "minLength": 1 }
+      }
+    },
+    "asr_segment": {
+      "type": "object",
+      "required": ["start", "end", "text"],
+      "additionalProperties": false,
+      "properties": {
+        "start": { "type": "number", "minimum": 0 },
+        "end": { "type": "number", "minimum": 0 },
+        "text": { "type": "string" }
+      }
+    },
+    "asr": {
+      "type": "object",
+      "required": ["text"],
+      "additionalProperties": false,
+      "properties": {
+        "text": { "type": "string" },
+        "segments": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/asr_segment" }
+        }
+      }
+    },
+    "who_source": {
+      "description": "整镜单一来源字符串，或每人不同来源的对象",
+      "oneOf": [
+        {
+          "type": "string",
+          "enum": ["manual", "filename", "vlm", "stub"]
+        },
+        {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "enum": ["manual", "filename", "vlm", "stub"]
+          },
+          "minProperties": 1
+        }
+      ]
+    },
+    "tags": {
+      "type": "object",
+      "required": ["who", "who_source", "where", "what", "emotion", "usable"],
+      "additionalProperties": false,
+      "properties": {
+        "who": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "description": "未标注则为 []，不要用贡献者冒充"
+        },
+        "who_source": { "$ref": "#/$defs/who_source" },
+        "where": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["教室", "食堂", "操场", "图书馆", "宿舍", "户外", "礼堂", "其他"]
+          }
+        },
+        "what": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["上课", "排队", "用餐", "运动", "讨论", "行走", "空镜", "人群", "发言", "不可用", "其他"]
+          }
+        },
+        "emotion": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["轻松", "紧张", "热闹", "安静", "其他"]
+          }
+        },
+        "usable": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+      }
+    },
+    "shot": {
+      "type": "object",
+      "required": ["shot_id", "sid", "start", "end", "tags"],
+      "additionalProperties": true,
+      "properties": {
+        "shot_id": { "type": "string", "minLength": 1 },
+        "sid": { "type": "string", "minLength": 1 },
+        "start": { "type": "number", "minimum": 0 },
+        "end": { "type": "number", "minimum": 0 },
+        "keyframe": { "type": ["string", "null"] },
+        "asr": { "$ref": "#/$defs/asr" },
+        "tags": { "$ref": "#/$defs/tags" }
+      },
+      "not": {
+        "required": ["contributed_by"],
+        "description": "shot 不得重复存 contributed_by，通过 sid 追溯 sources[]"
+      }
+    }
+  }
+}

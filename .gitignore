@@ -1,0 +1,30 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.venv/
+venv/
+.env
+data/
+*.log
+
+# Android 本机配置与构建产物
+android/local.properties
+android/.gradle/
+android/app/build/
+android/build/
+android/*.iml
+android/.idea/
+
+# 本机便携工具（体积大，不入库）
+tools/ffmpeg/
+tools/_ffmpeg_extract/
+tools/*.zip
+# 本机拷贝的系统字体（版权归字体厂商，不入库；含 .ttc）
+tools/fonts/
+
+# 生成的夹具视频可选择入库；若过大可忽略 mp4，保留 json
+# fixtures/*.mp4

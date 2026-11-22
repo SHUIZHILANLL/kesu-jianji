@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "ops": [
+    {
+      "op": "delete_clip",
+      "target_id": "c7",
+      "target_kind": "clip",
+      "reason": "删除 PersonA 两段中的一段（不得进入 dropped_contributors）"
+    }
+  ]
+}
