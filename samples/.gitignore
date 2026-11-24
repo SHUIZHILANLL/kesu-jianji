@@ -4,6 +4,8 @@
 **/*.mov
 **/*.mkv
 **/*.avi
+**/*.webm
+**/*.ogv
 # 若队员自愿提交脱敏样例，可强制 add；默认可识别内容勿推
 !README.md
 !.gitignore
